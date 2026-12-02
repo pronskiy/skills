@@ -2,6 +2,12 @@
 
 All notable changes to the **pronskiy-skills** marketplace and its plugins.
 
+## spec-generator 0.2.0 — 2026-12-02
+
+### Added
+- Hooks that keep `SPEC.md` current across auto-compaction, in any project whose `SPEC.md` came from this skill. Before Claude Code auto-compacts, the PreCompact hook postpones it (at most three times) and Claude is asked, after its next tool call or at the end of the turn, to update `SPEC.md`: statuses, Current focus, decisions, guardrail outcomes, open questions. Once `SPEC.md` has changed, compaction goes ahead, and the summary is asked to name the current step. After compaction, Claude is told to re-read `SPEC.md`. Manual `/compact` is never postponed.
+- `scripts/spec-compact.sh` (bash, no dependencies) and `tests/spec-compact.test.sh`. `SPEC_COMPACT_LOG` logs what the hook decided.
+
 ## reprompt 0.2.0 — 2026-10-15
 
 ### Added

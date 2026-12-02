@@ -49,6 +49,8 @@ Every step names a concrete deliverable, and every phase boundary has pass/fail 
 
 **Using it:** just describe a project and ask for a plan — the skill triggers on its own. `/spec-generator` also works.
 
+**Keeping `SPEC.md` current across compaction.** The plugin ships hooks that watch for auto-compaction in any project whose `SPEC.md` came from this skill (it has the 🔲 legend and a *Current focus* pointer). When Claude Code is about to compact, the hook postpones it and asks Claude to update `SPEC.md` first — statuses, *Current focus*, decisions, guardrail outcomes, open questions — while the whole session is still in context. Once `SPEC.md` has changed, the next attempt compacts as usual; after three postponements it lets compaction through regardless. A manual `/compact` is never postponed. After compaction, Claude is told to re-read `SPEC.md` before carrying on. Projects without such a spec are left alone. Set `SPEC_COMPACT_LOG=/path/to/log` to see what the hook decided; tests: `bash plugins/spec-generator/tests/spec-compact.test.sh`.
+
 ## fusion-harness
 
 Four ways to put Codex in the room. **Prerequisite:** the [`codex`](https://github.com/openai/codex) CLI installed and authenticated (`codex login`). Every mode runs Codex **read-only** — it advises, it never edits.
@@ -103,6 +105,9 @@ skills/
 ├── plugins/
 │   ├── spec-generator/
 │   │   ├── .claude-plugin/plugin.json
+│   │   ├── hooks/hooks.json        # pre-compaction SPEC.md update hooks
+│   │   ├── scripts/spec-compact.sh
+│   │   ├── tests/spec-compact.test.sh
 │   │   └── skills/spec-generator/
 │   │       ├── SKILL.md
 │   │       └── assets/
