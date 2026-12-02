@@ -23,6 +23,10 @@ REREAD="Context was just compacted. Before continuing, re-read SPEC.md: the Curr
 
 input="$(tr '\n' ' ')"
 
+# A subagent's hook input has the main session's session_id plus agent_id
+# (before hook_event_name). Its compaction and tool calls are not ours.
+case "${input%%\"hook_event_name\"*}" in *'"agent_id"'*) exit 0 ;; esac
+
 # field <name>: the first value of "name": "value" (or a bare true/false) in
 # the hook input. Common fields such as session_id come first in it.
 field() {
@@ -57,7 +61,16 @@ find_spec() {
 }
 
 spec_updated() { [ "$spec" -nt "$since" ]; }
-clear_state() { rm -f "$since" "$blocks" "$remind"; }
+clear_state() { rm -f "$since" "$blocks" "$remind" 2> /dev/null; }
+
+# record_block <n>: save the n-th postponement. False when the state can't be
+# written; then the caller lets compaction through instead of blocking forever.
+record_block() {
+	mkdir -p "$state" &&
+		{ [ -e "$since" ] || touch "$since"; } &&
+		echo "$1" > "$blocks" &&
+		touch "$remind"
+} 2> /dev/null
 
 case "$(field hook_event_name)" in
 	PreCompact)
@@ -68,14 +81,12 @@ case "$(field hook_event_name)" in
 				log allow updated
 			elif [ "$n" -ge "$MAX_BLOCKS" ]; then
 				log allow cap
-			else
-				mkdir -p "$state"
-				[ -e "$since" ] || touch "$since"
-				echo $((n + 1)) > "$blocks"
-				touch "$remind"
+			elif record_block $((n + 1)); then
 				log block
 				echo "spec-generator: auto-compaction postponed until SPEC.md is updated ($((n + 1))/$MAX_BLOCKS)" >&2
 				exit 2
+			else
+				log allow unwritable
 			fi
 			clear_state
 		fi
@@ -83,7 +94,10 @@ case "$(field hook_event_name)" in
 		;;
 	PostToolUse)
 		[ -e "$remind" ] || exit 0
-		rm -f "$remind"
+		# Parallel tool calls run this at once; only the one that wins the
+		# rename sends the reminder.
+		mv "$remind" "$remind.$$" 2> /dev/null || exit 0
+		rm -f "$remind.$$"
 		find_spec || exit 0
 		spec_updated && exit 0
 		log remind

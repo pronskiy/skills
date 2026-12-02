@@ -194,6 +194,57 @@ test_debug_log() {
 	assert_eq "$(cut -d' ' -f2 "$T/log" | tr '\n' ' ')" "block remind allow reread " "log events"
 }
 
+# A subagent's hook input has the main session's session_id plus agent_id,
+# which comes before hook_event_name.
+sub() { run_hook "{\"session_id\":\"$SID\",\"cwd\":\"/x\",\"agent_id\":\"a1\",\"agent_type\":\"general-purpose\",\"hook_event_name\":\"$1\",\"trigger\":\"auto\",\"tool_name\":\"Read\",\"tool_input\":{\"file_path\":\"/x\"}}"; }
+
+test_subagent_precompact_is_ignored() {
+	spec_fixture
+	sub PreCompact
+	assert_eq "$RC" 0 "rc"
+	assert_empty "$OUT"
+	assert_no_state
+}
+
+test_subagent_does_not_take_the_reminder() {
+	spec_fixture
+	pre
+	sub PostToolUse
+	assert_empty "$OUT" "subagent PostToolUse"
+	post
+	assert_contains "$OUT" "$ASK"
+}
+
+test_agent_id_inside_tool_input_is_not_a_subagent() {
+	spec_fixture
+	pre
+	run_hook "{\"session_id\":\"$SID\",\"hook_event_name\":\"PostToolUse\",\"tool_name\":\"mcp__x__stop\",\"tool_input\":{\"agent_id\":\"x\"}}"
+	assert_contains "$OUT" "$ASK"
+}
+
+test_parallel_tool_calls_get_one_reminder() {
+	spec_fixture
+	pre
+	local i n=0
+	for i in 1 2 3 4 5 6 7 8; do
+		(post; printf '%s' "$OUT" > "$T/par.$i") &
+	done
+	wait
+	for i in 1 2 3 4 5 6 7 8; do
+		grep -q "$ASK" "$T/par.$i" && n=$((n + 1))
+	done
+	assert_eq "$n" 1 "reminders"
+}
+
+test_unwritable_state_fails_open() {
+	spec_fixture
+	chmod 555 "$TMPDIR"
+	pre
+	chmod 755 "$TMPDIR"
+	assert_eq "$RC" 0 "rc"
+	assert_contains "$OUT" "$NOTE"
+}
+
 # ---------------------------------------------------------------- runner
 
 passed=0
