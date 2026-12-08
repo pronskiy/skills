@@ -6,6 +6,7 @@ All notable changes to the **pronskiy-skills** marketplace and its plugins.
 
 ### Added
 - Catalog §3 now covers landing-page and sales constructions (audience sweep, "that's where X comes in", "say goodbye to", "imagine a...", self-answering questions, throat-clearing openers, boilerplate CTAs, hedged benefits), stacked hyphenated compounds, and unsupported proof. §8 adds "more than just" and "doesn't just X, it Y". Adapted from SlopMonster (MIT).
+- Four fix moves for puffed-up copy in §3: strip the adjectives and restore only the needed ones, name the specific noun (from the source only), test whether a paragraph's first sentence is a run-up, and read the line as spoken.
 - "Do not flag" (§19): phrases quoted as specimens, in code, or struck through.
 - Rewrite rules in SKILL.md: never invent evidence (use a `[needs number]` placeholder instead), don't manufacture personality, leave code and markup alone, and check the rewrite against the source before handing it back.
 - Two fixtures, `d_landing.md` and `e_readme.md`, with baseline and post-change reports.

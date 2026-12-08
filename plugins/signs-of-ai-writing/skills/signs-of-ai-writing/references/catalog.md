@@ -124,7 +124,23 @@ the text gives no source for ("Trusted by 2,000+ teams", "cuts no-shows by
 its own; flag it as a claim the author must be able to back, and never supply
 one in a rewrite (see SKILL.md, rewrite rules).
 
-The constructions above and the compound rule are adapted from SlopMonster
+**Fix moves for puffed-up copy.** Four checks that work on any of the above:
+
+- **Strip the adjectives, then restore.** Delete every adjective in the
+  passage, read it back, and put back only the ones whose absence changed the
+  meaning. Usually about one in five survives.
+- **Name the noun.** Replace the general word with the specific thing:
+  "materials" → "ice and water shield", "quality workmanship" → "six nails per
+  shingle". Use only specifics the source or the author gives; if there are
+  none, that's a content gap, not a cue to invent one.
+- **Test the first sentence.** Cover the opening sentence of each paragraph and
+  see whether anything is lost. Often it was a run-up and the paragraph starts
+  at sentence two.
+- **Read it as spoken.** Say the line as you would to the reader in person (a
+  customer at the door, a colleague at the desk). Anything nobody would say out
+  loud comes out or gets said the plain way.
+
+The constructions above, the compound rule, and these fix moves are adapted from SlopMonster
 (github.com/ItsssssJack/SlopMonster, MIT).
 
 ## 4. Vague attribution & overgeneralized opinions

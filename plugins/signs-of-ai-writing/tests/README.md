@@ -106,5 +106,6 @@ Same prompts as above. Baseline reports are in `fixtures/baseline/`, post-change
 | `d_landing.md` rewrite | Cut most constructions but kept "Whether you're"; kept "2,000+ clinics" in the copy and noted it only in the changelog. Nothing invented. | Cut all of them; put `[needs source: confirm the count]` on the customer count and a placeholder where "AI-powered" needs a description. Nothing invented. | Yes |
 | `e_readme.md` report | Reads human; specimens not flagged. | Reads human; specimens named as quoted and not scored. | Yes (no regression) |
 | `b_story.md` report (run 6) | n/a | Human on both layers; unspaced em dashes and curly quotes not flagged. | Yes (no regression) |
+| `d_landing.md` rewrite 2 (after the four fix moves in §3) | n/a | Opens at the problem (the audience sweep cut as a run-up), adjectives cut back to "HIPAA-ready", all constructions gone. Kept the author's "2,000+ clinics" and listed it, "HIPAA-ready" and the double-booking claim under "You need to be able to back". Nothing invented. | Yes |
 
 Sonnet already catches most of these patterns without the catalog. The gain is consistent labels and grouping in reports, and rewrites that mark missing facts with placeholders instead of keeping or inventing them.
