@@ -72,14 +72,14 @@ Checks a piece of writing for the tells of AI-generated text and hands back a fi
 
 It reads two layers:
 
-- **Surface** — condensed from Wikipedia's *Signs of AI writing* field guide: significance inflation, present-participle "analysis" tails, puffery, the AI vocabulary (*delve*, *testament*, *tapestry*…), copula avoidance, negative parallelisms, rule of three, spaced em dashes, chatbot scaffolding, and copy-paste artifacts like `utm_source=chatgpt.com`.
+- **Surface** — condensed from Wikipedia's *Signs of AI writing* field guide: significance inflation, present-participle "analysis" tails, puffery, the AI vocabulary (*delve*, *testament*, *tapestry*…), copula avoidance, negative parallelisms, rule of three, landing-page constructions ("whether you're X or Y", "the result?"), spaced em dashes, chatbot scaffolding, and copy-paste artifacts like `utm_source=chatgpt.com`.
 - **Structural** — from the [StoryScope](https://arxiv.org/abs/2604.03136) study (COLM 2026), which showed AI fiction is detectable from narrative choices alone and that surface de-slopping barely moves that detection: the narrator stating the theme, emotion rendered only as a tightening chest or a cooling cup of coffee, one tidy causal track resolved by internal reconciliation, vague allusions instead of named works. Plain "she felt afraid" and named real things are *human* signs. Fiction is validated; memoir and essays are checked as labeled extrapolations; short functional text is skipped.
 
 Every check ends with a hidden-character scan (`scripts/clean_text.py`) for zero-width spaces, direction marks, and homoglyphs that survive copy-paste out of chatbots and "humanizer" tools.
 
 **Using it:** paste or point at the text and ask whether it sounds like AI, or ask to de-AI / humanize it. Works on essays, blog posts, cover letters, emails, marketing copy, short stories, and memoir. It reports tells, not verdicts about authorship — the caveats are explicit that signs are not proof.
 
-Tests live in `plugins/signs-of-ai-writing/tests/`: three fixtures (a surface-cleaned AI story, a surface-cleaned AI essay, and Mansfield's "Miss Brill" as the human control), the exact prompts, and every baseline and post-change report.
+Tests live in `plugins/signs-of-ai-writing/tests/`: five fixtures (a surface-cleaned AI story, a surface-cleaned AI essay, Mansfield's "Miss Brill" as the human control, a landing page, and a README that quotes the patterns it describes), the exact prompts, and every baseline and post-change report.
 
 ## reprompt
 

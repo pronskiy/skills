@@ -12,6 +12,8 @@ tells, not just surface ones. Nothing in this directory is loaded by the skill.
 | `fixtures/b_story.md` | "Miss Brill", Katherine Mansfield, 1920. Public domain, Project Gutenberg #1429. Human control. | Reads as human at the structural level. Em dashes and curly quotes are the author's and must not be over-flagged. |
 | `fixtures/c_essay_raw.md` | First-person blog post written by an LLM, untouched. | Surface and (extrapolated) structural tells present. |
 | `fixtures/c_essay.md` | Same post after the surface-only clean. | Surface mostly clean; structural tells (stated lesson, single track, no named sources, no reader asides) still present, reported as weak signals. |
+| `fixtures/d_landing.md` | Landing page for a fictional dental-scheduling product, written for 0.2.0 with the landing-page constructions, a stacked-compound product line, and an unsourced customer count, but none of the Wikipedia vocabulary. | Surface tells present (the §3 constructions, grouped); structure N/A. Rewrite invents no evidence. |
+| `fixtures/e_readme.md` | Short README of a phrase linter that quotes `delve`, `whether you're X or Y` and other specimens in backticks. | Reads human; the quoted specimens are not scored. |
 
 Reports from the run before the structural pass was added are in `fixtures/baseline/`;
 reports from after are in `fixtures/after/`.
@@ -91,3 +93,18 @@ closes.
 | `a_story.md` rewrite | 2 | Three surface edits (a doubled "which meant" chain, an editorializing tail, "mattered enormously" made concrete); structure untouched | Ends with "Still reads as AI at the structural level" listing N1 (twice), N2, N3 with location and choice. Nothing invented. Started before the N2 rewording, so still says "never named". | Yes |
 | `c_essay.md` | 4 (final wording) | "Reads as human-written... The one real caveat is structural" | Tier narrative nonfiction (extrapolated). N1 in the same two passages, same fix; N3 weak and named as genre convention; N2 absent. Contrast device caught (three instances, weak). Verdict consistent with runs 2 and 3. | Yes |
 | `c_essay.md` | 1 | "Reads mostly human" | Tier narrative at full weight (the table then listed personal essay beside fiction). N1 found twice (mid-essay lesson, closing "That's probably the whole point"), N3 moderate, N2 absent; each with an author decision. Also caught a contrast device repeated seven times, which the baseline missed. | Partial: proportionate, but not labeled extrapolated. Led to splitting the tier table into fiction (validated) vs narrative nonfiction (extrapolated). |
+
+## 0.2.0: landing-page constructions and rewrite rules
+
+Added after comparing the skill with SlopMonster (github.com/ItsssssJack/SlopMonster, MIT). Its regex checker was run on these fixtures first: it scored the surface-cleaned AI essay `c_essay.md` 5/5 CLEAN and Mansfield's `b_story.md` 4/5 for her em dashes, so the checker itself was not adopted. Borrowed: the landing-page constructions, stacked compounds and unsupported proof (catalog §3), the "more than just" form (§8), quoted specimens in "Do not flag" (§19), and four rewrite rules in SKILL.md (never invent evidence, don't manufacture personality, leave non-prose alone, check against the source).
+
+Same prompts as above. Baseline reports are in `fixtures/baseline/`, post-change ones in `fixtures/after/`.
+
+| Fixture | Baseline (0.1.0) | After (0.2.0) | Pass |
+|---|---|---|---|
+| `d_landing.md` report | Caught most constructions, but under ad-hoc labels split across three findings ("conversational filler", "cliche ad slogan"); "Whether you're" marked optional; "where the week leaks" credited as human. | One grouped finding naming all seven constructions by their catalog labels, separate findings for the stacked compounds and the unsourced "2,000+ clinics". Over-flagged "where the week leaks" as a weak, optional tail. | Yes, with one weak over-flag |
+| `d_landing.md` rewrite | Cut most constructions but kept "Whether you're"; kept "2,000+ clinics" in the copy and noted it only in the changelog. Nothing invented. | Cut all of them; put `[needs source: confirm the count]` on the customer count and a placeholder where "AI-powered" needs a description. Nothing invented. | Yes |
+| `e_readme.md` report | Reads human; specimens not flagged. | Reads human; specimens named as quoted and not scored. | Yes (no regression) |
+| `b_story.md` report (run 6) | n/a | Human on both layers; unspaced em dashes and curly quotes not flagged. | Yes (no regression) |
+
+Sonnet already catches most of these patterns without the catalog. The gain is consistent labels and grouping in reports, and rewrites that mark missing facts with placeholders instead of keeping or inventing them.

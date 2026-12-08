@@ -23,7 +23,8 @@ Table of contents:
 
 1. Significance / legacy / broader-trends inflation
 2. Superficial analysis (present-participle tails)
-3. Promotional & advertisement-like language (puffery)
+3. Promotional & advertisement-like language (puffery), incl. landing-page
+   constructions, stacked compounds, unsupported proof
 4. Vague attribution & overgeneralized opinions
 5. "Challenges and future prospects" outline conclusions
 6. High density of AI-vocabulary words
@@ -94,6 +95,37 @@ diverse tapestry of..."
 
 **Fix:** Strip the adjectives back to what's verifiable. "Boasts four galleries" →
 "has four galleries." Replace "renowned chef" with what the chef actually did.
+
+**Stacked hyphenated compounds:** four or more compound modifiers piled onto one
+noun: "our industry-leading, context-aware, AI-powered, all-in-one platform".
+One or two is ordinary English ("a 25-year warranty"). Keep the one that makes a
+checkable claim and say what the product does in the next sentence; if a
+modifier like *AI-powered* stays, the copy should say what the AI does.
+
+**Landing-page and sales constructions.** Template moves that turn up in
+generated web copy, README intros, and product emails. Each delays the point by
+a beat. One alone is ordinary marketing; several on one page is the tell.
+
+| Shape | Example | Fix |
+|---|---|---|
+| Audience sweep | "Whether you're a beginner or a pro..." | Name the reader you mean, or start with the problem |
+| Hand-off line | "That's where Acme comes in." | Say what Acme does |
+| Farewell slogan | "Say goodbye to guesswork." | Name what replaces it |
+| Imagine opener | "Imagine a world where..." | Describe the thing as it works |
+| Self-answering question | "The result? Faster shipping." | One plain sentence |
+| Throat-clearing opener | "Here's the thing:", "Let's break it down", "The best part?" | Cut it; start at the claim |
+| Boilerplate CTA | "Ready to get started?" | The action itself: "Book a demo." |
+| Hedged benefit | "helps you to", "can help you" | State the benefit at the certainty the evidence supports |
+| Stacked hedge | "may potentially", "could possibly" | One hedge, or none |
+
+**Unsupported proof:** customer counts, ratings, testimonials, and results that
+the text gives no source for ("Trusted by 2,000+ teams", "cuts no-shows by
+40%"). A precise number is not evidence. Don't flag the number as an AI tell on
+its own; flag it as a claim the author must be able to back, and never supply
+one in a rewrite (see SKILL.md, rewrite rules).
+
+The constructions above and the compound rule are adapted from SlopMonster
+(github.com/ItsssssJack/SlopMonster, MIT).
 
 ## 4. Vague attribution & overgeneralized opinions
 
@@ -174,7 +206,9 @@ stereotypically AI, especially in punchy/argumentative registers.
 
 **Three shapes:**
 - **Not just X, but (also) Y:** "not only dismissive but unnecessarily harsh",
-  "it's not just a sourcing issue — it's a systemic bias".
+  "it's not just a sourcing issue — it's a systemic bias". Also the
+  contracted and verb forms: "it doesn't just park you, it gets you there",
+  and "more than just a calendar".
 - **Not X, but Y / no X, no Y, just Z:** "not a mirror but a portal", "not a
   career, not a body of work — just an algorithmic moment".
 - **X rather than Y:** "prioritizing consolidation rather than ideological purity"
@@ -367,6 +401,10 @@ evidence of AI on their own:
 - **Show-don't-tell in isolation** (one tightening chest, one smell) and **a
   stated moral where the genre asks for one** (fable, toast, sermon, self-help).
   Structural tells are a profile of several at once; see `narrative.md` §N7.
+- **Quoted specimens and code.** A README or style guide that names *delve* in
+  backticks, a code block, a struck-through "before" example, or a sentence
+  that quotes a phrase in order to discuss it has not used the phrase. Score
+  only the prose the author is writing in their own voice.
 - **Anything in text written before ~November 2022.**
 
 When you catch yourself flagging one of these with nothing else nearby, drop it.

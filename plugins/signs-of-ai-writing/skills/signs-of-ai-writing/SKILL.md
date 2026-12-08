@@ -177,6 +177,27 @@ you addressed (e.g. "cut significance-inflation tails; replaced *serves as* with
 *is*; removed spaced em dashes"). The categories in `references/catalog.md` are
 still your guide for what to hunt down.
 
+Rules for the rewrite:
+
+- **Never invent evidence.** No new numbers, customer counts, ratings, quotes,
+  names, dates, or results, even to replace vague inflation with something
+  "concrete". Where the sentence needs a fact the source doesn't have, put a
+  visible placeholder such as `[needs number]` or `[name a customer]` and list
+  it in the changelog. Keep the author's own claims, but list any unsupported
+  proof (counts, results, "trusted by") as something they must be able to back.
+- **Don't manufacture personality.** No forced fragments, quota of short
+  sentences, contractions sprinkled in, opinions or anecdotes the author never
+  gave, or deliberate typos. That is what humanizer tools do, and it trades one
+  tell for another. Keep the author's register.
+- **Leave non-prose alone.** Code blocks, inline code, commands, URLs, Markdown
+  or HTML structure, and existing placeholders survive unchanged. So do phrases
+  the text quotes in order to discuss them.
+- **Check against the source before handing back.** Compare the rewrite with
+  the original: every fact, number, link, and condition on a claim ("free for
+  the first month", "unless you pass `--strict`") is still there and still
+  means the same thing. A rewrite that reads human but changed what the product
+  does has failed.
+
 A rewrite is a surface edit; the structural profile stays, and a structural
 reader will still see it. So the changelog ends with **Still reads as AI at the
 structural level** (or "Structure: nothing to change") listing each remaining
@@ -213,7 +234,8 @@ These matter because a confident wrong call does real harm.
 
 ## Reference
 
-`references/catalog.md` — the full catalog: every category with its watch-words,
+`references/catalog.md` — the full catalog (§3 also covers landing-page and
+sales constructions, stacked compounds, and unsupported proof): every category with its watch-words,
 a real example, and how to fix it; the AI-vocabulary word lists (with era
 breakdown); the high-confidence machine artifacts; the "signs of human writing"
 list; and the "do not flag" list. Read it before scanning; it's the substance of

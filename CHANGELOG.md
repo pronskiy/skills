@@ -2,6 +2,14 @@
 
 All notable changes to the **pronskiy-skills** marketplace and its plugins.
 
+## signs-of-ai-writing 0.2.0 — 2026-12-08
+
+### Added
+- Catalog §3 now covers landing-page and sales constructions (audience sweep, "that's where X comes in", "say goodbye to", "imagine a...", self-answering questions, throat-clearing openers, boilerplate CTAs, hedged benefits), stacked hyphenated compounds, and unsupported proof. §8 adds "more than just" and "doesn't just X, it Y". Adapted from SlopMonster (MIT).
+- "Do not flag" (§19): phrases quoted as specimens, in code, or struck through.
+- Rewrite rules in SKILL.md: never invent evidence (use a `[needs number]` placeholder instead), don't manufacture personality, leave code and markup alone, and check the rewrite against the source before handing it back.
+- Two fixtures, `d_landing.md` and `e_readme.md`, with baseline and post-change reports.
+
 ## spec-generator 0.2.0 — 2026-12-02
 
 ### Added
