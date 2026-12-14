@@ -1,6 +1,6 @@
 # pronskiy-skills
 
-A [Claude Code](https://claude.com/claude-code) plugin marketplace with four plugins:
+A [Claude Code](https://claude.com/claude-code) plugin marketplace with five plugins:
 
 | Plugin | What it does |
 | --- | --- |
@@ -8,6 +8,7 @@ A [Claude Code](https://claude.com/claude-code) plugin marketplace with four plu
 | **[fusion-harness](#fusion-harness)** | Pulls the [Codex](https://github.com/openai/codex) CLI into a Claude session as a second opinion: an automatic per-turn **Watchdog**, plus **Duel Plan**, **Duel Review**, and **Consult**. |
 | **[signs-of-ai-writing](#signs-of-ai-writing)** | Checks a piece of writing for the tells of AI-generated text, surface and structural, and reports each with the exact span and a fix — or hands back a de-slopped rewrite. |
 | **[reprompt](#reprompt)** | Rewrites a prompt to be more ambitious through Altitude, Depth and Range, after Felix Rieseberg's post, and returns one rewritten prompt. |
+| **[video-review-page](#video-review-page)** | Hands you a review page for a video cut: hold for 2×, mark seconds AI / ok / love, dictate notes push-to-talk; Claude reads them back from the page. |
 
 ## Install
 
@@ -19,6 +20,7 @@ Add the marketplace once, then install whichever plugins you want:
 /plugin install fusion-harness@pronskiy-skills
 /plugin install signs-of-ai-writing@pronskiy-skills
 /plugin install reprompt@pronskiy-skills
+/plugin install video-review-page@pronskiy-skills
 ```
 
 Or from the CLI:
@@ -96,6 +98,12 @@ The rewritten prompt comes in a code block, in the language and voice of the ori
 
 **Tests:** `plugins/reprompt/tests/evals.json` holds six prompts with their checks: a FrankenPHP vs RoadRunner blog post, a newsletter signup drop, marathon shoes (in Russian), a trivial date conversion that should stay trivial, an expired-card checkout bug that should rise to an outcome, and a wedding toast that should stay at task level.
 
+## video-review-page
+
+When a video cut is ready, Claude publishes a review page instead of asking for timestamped notes in chat. You watch it (a phone works), press and hold on the picture for 2×, tap **AI**, **ok** or **love** at any second, or hold **hold to talk** and dictate a note; every note lands at its exact second in the page's database. When you're done, Claude reads them back, maps each to its shot and works through them.
+
+It needs the Artifact tool with the `db`, `dictation` and `assets` capabilities (claude.ai artifacts). The page template is `skills/video-review-page/assets/review-page.html`; the skill has the procedure, including the ffmpeg settings for a phone copy that fits the asset upload.
+
 ## Layout
 
 ```
@@ -133,6 +141,11 @@ skills/
 │       ├── .claude-plugin/plugin.json
 │       ├── skills/reprompt/SKILL.md
 │       └── tests/evals.json        # six prompts with their checks
+│   └── video-review-page/
+│       ├── .claude-plugin/plugin.json
+│       └── skills/video-review-page/
+│           ├── SKILL.md
+│           └── assets/review-page.html   # the page template
 ├── CHANGELOG.md
 ├── LICENSE
 └── README.md

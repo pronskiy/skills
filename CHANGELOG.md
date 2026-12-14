@@ -2,6 +2,11 @@
 
 All notable changes to the **pronskiy-skills** marketplace and its plugins.
 
+## video-review-page 0.1.0 — 2026-12-15
+
+### Added
+- New plugin: a published review page for a video cut (sticky player, hold-for-2×, AI / ok / love marks, push-to-talk dictated notes saved at the second, read back from the page's database), with the page template and the review procedure. Built while editing an Omnigraph explainer, where it replaced timestamped notes in chat.
+
 ## signs-of-ai-writing 0.2.0 — 2026-12-08
 
 ### Added

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "video-review-page",
+  "displayName": "Video Review Page",
+  "description": "Give the person a published review page for a video cut instead of asking for timestamped notes in chat: a sticky player with hold-for-2×, AI / ok / love marks and push-to-talk dictated notes saved at the exact second, read back from the page's database.",
+  "author": {
+    "name": "Roman Pronskiy",
+    "url": "https://pronskiy.com"
+  },
+  "homepage": "https://github.com/pronskiy/skills/tree/main/plugins/video-review-page",
+  "repository": "https://github.com/pronskiy/skills",
+  "license": "MIT",
+  "keywords": ["video", "review", "feedback", "artifacts", "claude-code"]
+}

@@ -1,0 +1,199 @@
+<title>VIDEO_TITLE review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* one column, phone first: the film sticks to the top, three marks and a note under it, the notes list below */
+:root { --bg:#f6f6f4; --fg:#16181d; --muted:#6b717c; --line:#dcdcd6; --card:#ffffff; --ai:#d4473a; --ok:#6b717c; --love:#1f9d55; --accent:#1f5bff;
+  --display:"Space Grotesk",Inter,system-ui,sans-serif; --body:Inter,system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#121316; --fg:#ececea; --muted:#9a9ea6; --line:#2b2d33; --card:#1b1d21; --ai:#ef6b5f; --ok:#9a9ea6; --love:#3fc27a; --accent:#6f95ff; color-scheme:dark } }
+:root[data-theme="dark"] { --bg:#121316; --fg:#ececea; --muted:#9a9ea6; --line:#2b2d33; --card:#1b1d21; --ai:#ef6b5f; --ok:#9a9ea6; --love:#3fc27a; --accent:#6f95ff; color-scheme:dark }
+body { background:var(--bg); color:var(--fg); font:16px/1.5 var(--body); padding-left:max(12px, env(safe-area-inset-left, 0px)); padding-right:max(12px, env(safe-area-inset-right, 0px)); padding-block:0 48px; }
+body::before { content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--bg); }
+main { max-width:960px; margin:0 auto; }
+.stick { position:sticky; top:env(safe-area-inset-top, 0px); z-index:5; background:var(--bg); padding-top:10px; padding-bottom:10px; border-bottom:1px solid var(--line); }
+h1 { font:500 20px/1.2 var(--display); margin:0 0 8px; }
+video { width:100%; max-width:100%; aspect-ratio:16/9; background:#000; display:block; border-radius:6px; -webkit-touch-callout:none; user-select:none; -webkit-user-select:none; touch-action:manipulation; }
+.vwrap { position:relative; }
+#fast { position:absolute; top:10px; right:10px; font:600 15px var(--mono); background:#16181d; color:#ffffff; padding:4px 10px; pointer-events:none; }
+.hint { font:12px var(--mono); color:var(--muted); margin-top:4px; }
+.row { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+button { font:600 15px var(--mono); border:1.5px solid var(--fg); background:var(--card); color:var(--fg); padding:10px 0; flex:1 1 0; min-width:64px; cursor:pointer; box-shadow:3px 3px 0 var(--fg); }
+button:active { transform:translate(2px,2px); box-shadow:1px 1px 0 var(--fg); }
+button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+#b-ai { color:var(--ai); } #b-love { color:var(--love); }
+#b-mic.on { background:var(--fg); color:var(--bg); }
+#b-mic { touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+.typing { display:flex; gap:8px; margin-top:8px; }
+.typing input { flex:1; min-width:0; font:15px var(--body); padding:10px; border:1.5px solid var(--line); background:var(--card); color:var(--fg); }
+.typing button { flex:0 0 auto; padding:10px 14px; }
+#live { font:14px var(--body); color:var(--muted); min-height:1.4em; margin-top:6px; }
+.meta { font:13px var(--mono); color:var(--muted); margin:14px 0 6px; }
+ol { list-style:none; padding:0; margin:0; display:grid; gap:8px; }
+li { display:grid; grid-template-columns:64px 1fr auto; gap:10px; align-items:start; background:var(--card); border:1px solid var(--line); padding:10px 12px; }
+li .t { font:600 14px var(--mono); color:var(--accent); background:none; border:0; box-shadow:none; padding:0; text-align:left; }
+li .k { font:600 12px var(--mono); }
+li .k.ai { color:var(--ai); } li .k.ok { color:var(--ok); } li .k.love { color:var(--love); } li .k.note { color:var(--fg); }
+li .x { font:13px var(--mono); color:var(--muted); background:none; border:0; box-shadow:none; padding:0 4px; min-width:0; }
+li span { min-width:0; overflow-wrap:anywhere; }
+.empty { color:var(--muted); font-size:14px; }
+</style>
+<main>
+  <div class="stick">
+    <h1>VIDEO_TITLE, your review</h1>
+    <div class="vwrap">
+      <video id="v" controls playsinline preload="metadata" src="VIDEO_URL"></video>
+      <div id="fast" hidden>2×</div>
+    </div>
+    <div class="hint">hold on the picture to play at 2×</div>
+    <div class="row">
+      <button id="b-ai" type="button">AI</button>
+      <button id="b-ok" type="button">ok</button>
+      <button id="b-love" type="button">love</button>
+      <button id="b-mic" type="button" hidden>hold to talk 🎙</button>
+    </div>
+    <div class="typing">
+      <input id="note" type="text" placeholder="or type a note at this second" aria-label="Note">
+      <button id="b-add" type="button">add</button>
+    </div>
+    <div id="live"></div>
+  </div>
+  <p class="meta" id="status">Loading notes…</p>
+  <ol id="list"></ol>
+</main>
+<script>
+(() => {
+  const v = document.getElementById("v");
+  const list = document.getElementById("list");
+  const status = document.getElementById("status");
+  const live = document.getElementById("live");
+  const input = document.getElementById("note");
+  const mic = document.getElementById("b-mic");
+  let notes = [];
+  let db = null, col = null;
+  const fmtT = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+
+  function render() {
+    list.textContent = "";
+    if (!notes.length) { const p = document.createElement("li"); p.className = "empty"; p.textContent = "No notes yet. Tap AI, ok or love at any second, or leave a note."; list.append(p); return; }
+    for (const n of notes) {
+      const li = document.createElement("li");
+      const t = document.createElement("button"); t.className = "t"; t.type = "button"; t.textContent = fmtT(n.t);
+      t.addEventListener("click", () => { v.currentTime = n.t; v.play().catch(() => {}); });
+      const body = document.createElement("span");
+      const k = document.createElement("span"); k.className = "k " + n.kind; k.textContent = n.kind + (n.text ? " · " : "");
+      body.append(k, document.createTextNode(n.text || ""));
+      const x = document.createElement("button"); x.className = "x"; x.type = "button"; x.textContent = "delete"; x.setAttribute("aria-label", "Delete this note");
+      x.addEventListener("click", () => { if (col) col.doc(n.id).delete().catch(e => live.textContent = "Couldn't delete: " + (e && e.message || e)); });
+      li.append(t, body, x);
+      list.append(li);
+    }
+  }
+
+  async function save(kind, text) {
+    const t = Math.round(v.currentTime * 10) / 10;
+    if (!col) { live.textContent = "Notes can't be saved here (sign in to claude.ai)."; return; }
+    try {
+      await col.add({ t, kind, text: text || "", at: new Date().toISOString() });
+      live.textContent = kind + " saved at " + fmtT(t);
+    } catch (e) { live.textContent = "Not saved: " + (e && e.message || e); }
+  }
+
+  document.getElementById("b-ai").addEventListener("click", () => save("ai"));
+  document.getElementById("b-ok").addEventListener("click", () => save("ok"));
+  document.getElementById("b-love").addEventListener("click", () => save("love"));
+  const addTyped = () => { const s = input.value.trim(); if (!s) return; save("note", s); input.value = ""; };
+  document.getElementById("b-add").addEventListener("click", addTyped);
+  input.addEventListener("keydown", e => { if (e.key === "Enter") addTyped(); });
+  input.addEventListener("focus", () => v.pause());
+
+  // press and hold on the picture: 2× while held, back to 1× on release; a short tap still plays/pauses
+  let holdTimer = null, held = false;
+  const fast = document.getElementById("fast");
+  const endHold = () => {
+    clearTimeout(holdTimer); holdTimer = null;
+    if (held) { v.playbackRate = 1; fast.hidden = true; }
+  };
+  v.addEventListener("pointerdown", e => {
+    if (e.button !== undefined && e.button !== 0) return;
+    held = false;
+    holdTimer = setTimeout(() => { held = true; v.playbackRate = 2; fast.hidden = false; if (v.paused) v.play().catch(() => {}); }, 250);
+  });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(ev => v.addEventListener(ev, endHold));
+  v.addEventListener("click", e => { if (held) { e.preventDefault(); e.stopPropagation(); held = false; if (v.paused) v.play().catch(() => {}); } }, true);
+  v.addEventListener("contextmenu", e => e.preventDefault());
+
+  // dictation, push to talk: hold the button to record, let go to save the note at the paused second.
+  // A short tap works too: it keeps listening until the next tap (and is the fallback where a press
+  // doesn't count as a gesture for the microphone).
+  let d = null, heard = "", listening = false, noteT = 0, downAt = 0, pressStarted = false, needTap = false;
+  const HOLD_MS = 350;
+  function setMic(on, held) { listening = on; mic.classList.toggle("on", on); mic.textContent = on ? (held ? "release to save" : "tap to save") : "hold to talk 🎙"; }
+  function begin() {
+    v.pause(); noteT = v.currentTime; heard = ""; live.textContent = "Listening…";
+    setMic(true, true);
+    d.start({ language: "ru" }).catch(e => {
+      setMic(false);
+      if (e && e.code === "no_gesture") { needTap = true; live.textContent = "Tap the button to start talking."; return; }
+      live.textContent = e && e.code === "not_granted" ? "Microphone not allowed; type the note instead." : "Couldn't start dictation; type the note instead.";
+      if (e && e.code === "not_granted") mic.hidden = true;
+    });
+  }
+  function finish() {
+    d.stop().then(() => {
+      setMic(false);
+      const text = heard.trim();
+      if (text) { const keep = v.currentTime; v.currentTime = noteT; save("note", text).then(() => { v.currentTime = keep; }); }
+      else live.textContent = "Nothing heard.";
+    }).catch(() => setMic(false));
+  }
+  mic.addEventListener("pointerdown", e => {
+    if (!d || needTap) return;
+    e.preventDefault();
+    try { mic.setPointerCapture(e.pointerId); } catch (_) {}
+    if (listening) { pressStarted = false; finish(); return; }
+    downAt = Date.now(); pressStarted = true;
+    begin();
+  });
+  const release = () => {
+    if (!pressStarted) return;
+    pressStarted = false;
+    if (!listening) return;
+    if (Date.now() - downAt >= HOLD_MS) finish();
+    else mic.textContent = "tap to save";
+  };
+  mic.addEventListener("pointerup", release);
+  mic.addEventListener("pointercancel", release);
+  mic.addEventListener("click", () => {
+    if (!d || !needTap) return;
+    if (!listening) { needTap = false; begin(); mic.textContent = "tap to save"; needTap = true; }
+    else finish();
+  });
+  mic.addEventListener("contextmenu", e => e.preventDefault());
+
+  (async () => {
+    const timer = setTimeout(() => { if (status.textContent.startsWith("Loading")) status.textContent = "Notes are taking a while to load. You can still mark."; }, 10000);
+    try {
+      db = await claude.use("db");
+      if (!db) { clearTimeout(timer); status.textContent = "Saving needs you signed in to claude.ai."; return; }
+      col = db.collection("NOTES_COLLECTION"); // one collection per round, e.g. notes-v1
+      col.orderBy("t", "asc").onSnapshot(snap => {
+        clearTimeout(timer);
+        notes = snap.docs.map(s => Object.assign({ id: s.id }, s.data()));
+        status.textContent = notes.length + (notes.length === 1 ? " note" : " notes") + ", by time · tap a time to jump there";
+        render();
+      }, e => { clearTimeout(timer); status.textContent = "Couldn't load notes: " + (e && e.message || e); });
+    } catch (e) { clearTimeout(timer); status.textContent = "Couldn't load notes."; }
+  })();
+  (async () => {
+    try {
+      d = await claude.use("dictation");
+      if (!d) return;
+      mic.hidden = false;
+      d.onPartial(({ text }) => { live.textContent = heard + " " + text; });
+      d.onFinal(({ text }) => { heard += " " + text; live.textContent = heard; });
+      d.onState(({ state }) => { if (state === "idle" && listening) setMic(false); });
+    } catch (e) {}
+  })();
+  render();
+})();
+</script>
