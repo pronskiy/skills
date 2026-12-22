@@ -11,7 +11,7 @@ All notable changes to the **pronskiy-skills** marketplace and its plugins.
 - SKILL.md: publishing through the `claude-artifacts` MCP server, and what to check after a layout change.
 
 ### Changed
-- New look: flat buttons, one row for the marks and one for the note. The talk button shows only where dictation works, so it is hidden in the Claude phone apps and Safari.
+- Layout: one row for the marks and one for the note, with the talk or add button beside the field. The talk button shows only where dictation works, so it is hidden in the Claude phone apps and Safari.
 
 ### Fixed
 - In the Claude phone app the sticky player no longer covers the chapters and the first notes.

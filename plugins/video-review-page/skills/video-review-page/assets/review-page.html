@@ -24,24 +24,24 @@ video { width:100%; max-width:100%; aspect-ratio:16/9; background:#000; display:
 .say { font:13px/1.4 var(--body); color:var(--muted); margin-top:6px; overflow-wrap:anywhere; }
 #live { color:var(--fg); }
 #live:empty, #live:not(:empty) + #hint { display:none; }
-.row { display:flex; gap:8px; margin-top:8px; align-items:flex-end; }
-button { font:600 15px/1.2 var(--body); border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--fg); padding:0 12px; min-height:46px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
-button:active { background:var(--line); }
+.row { display:flex; gap:11px; margin-top:10px; align-items:flex-end; }
+/* square, inked outline, a hard 3 px shadow the press sinks into; gaps stay wider than the shadow */
+button { font:600 15px/1.2 var(--mono); border:1.5px solid var(--fg); border-radius:0; background:var(--card); color:var(--fg); padding:0 12px; min-height:44px; cursor:pointer; box-shadow:3px 3px 0 var(--fg); -webkit-tap-highlight-color:transparent; }
+button:active, #b-mic.on { transform:translate(2px,2px); box-shadow:1px 1px 0 var(--fg); }
 button:focus-visible, textarea:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
-.marks button { flex:1 1 0; min-width:0; font-size:16px; }
+.marks button { flex:1 1 0; min-width:0; }
 #b-ai { color:var(--ai); } #b-love { color:var(--love); }
-#note { flex:1 1 0; min-width:0; display:block; height:46px; max-height:118px; margin:0; font:16px/1.4 var(--body); padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--fg); resize:none; -webkit-appearance:none; appearance:none; }
-#note::placeholder { color:var(--muted); opacity:1; }
-#b-mic, #b-add { flex:0 0 auto; min-width:84px; white-space:nowrap; }
+#note { flex:1 1 0; min-width:0; display:block; height:44px; max-height:118px; margin:0; font:16px/1.4 var(--body); padding:9px 10px; border:1.5px solid var(--line); border-radius:0; background:var(--card); color:var(--fg); resize:none; -webkit-appearance:none; appearance:none; }
+#note::placeholder { color:var(--muted); opacity:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#b-mic, #b-add { flex:0 0 auto; min-width:72px; white-space:nowrap; }
 #b-mic { display:flex; align-items:center; justify-content:center; gap:7px; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
 #b-mic svg { width:18px; height:18px; flex:none; }
-#b-mic.on { background:var(--ai); border-color:var(--ai); color:#ffffff; }
-#b-add { background:var(--accent); border-color:var(--accent); color:var(--bg); }
+#b-mic.on { background:var(--fg); color:var(--bg); }
 [hidden] { display:none !important; }
 .meta { font:13px var(--mono); color:var(--muted); margin:14px 0 6px; }
 ol { list-style:none; padding:0; margin:0; display:grid; gap:8px; }
-li { display:grid; grid-template-columns:64px 1fr auto; gap:10px; align-items:start; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
-li .t, li .x { min-height:0; border-radius:0; }
+li { display:grid; grid-template-columns:64px 1fr auto; gap:10px; align-items:start; background:var(--card); border:1px solid var(--line); padding:10px 12px; }
+li .t, li .x, li .t:active, li .x:active { min-height:0; box-shadow:none; transform:none; }
 li .t { font:600 14px var(--mono); color:var(--accent); background:none; border:0; padding:0; text-align:left; }
 li .k { font:600 12px var(--mono); }
 li .k.ai { color:var(--ai); } li .k.ok { color:var(--ok); } li .k.love { color:var(--love); } li .k.note { color:var(--fg); }
@@ -49,11 +49,12 @@ li .x { font:13px var(--mono); color:var(--muted); background:none; border:0; pa
 li span { min-width:0; overflow-wrap:anywhere; }
 li.empty { display:block; color:var(--muted); font-size:14px; }
 .scenes { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
-.scenes button { flex:0 1 auto; padding:0 12px; font:500 14px var(--body); min-height:44px; text-align:left; }
+.scenes button { flex:0 1 auto; padding:0 12px; font:500 13px/1.2 var(--mono); min-height:40px; border:1px solid var(--line); box-shadow:none; text-align:left; }
+.scenes button:active { transform:none; background:var(--line); }
 /* a phone held upright: the chapters are one strip to swipe, so the notes stay in reach */
 @media (max-width:600px) {
   h1 { font-size:16px; margin-bottom:6px; }
-  .scenes { flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; margin:12px calc(-1 * var(--pr)) 0 calc(-1 * var(--pl)); padding:0 var(--pr) 4px var(--pl); scrollbar-width:none; }
+  .scenes { flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; margin:12px calc(-1 * var(--pr)) 0 calc(-1 * var(--pl)); padding:0 var(--pr) 5px var(--pl); scrollbar-width:none; }
   .scenes::-webkit-scrollbar { display:none; }
   .scenes button { flex:0 0 auto; white-space:nowrap; }
 }
@@ -143,7 +144,7 @@ li.empty { display:block; color:var(--muted); font-size:14px; }
     const talk = d && !input.value.trim();
     mic.hidden = !talk; add.hidden = !!talk;
     if (!listening) micL.textContent = "hold to talk";
-    input.style.height = "46px"; input.style.height = Math.min(118, Math.max(46, input.scrollHeight + 2)) + "px";
+    input.style.height = "44px"; if (input.value) input.style.height = Math.min(118, Math.max(44, input.scrollHeight + 2)) + "px";
   }
   const addTyped = () => { const s = input.value.trim(); if (!s) return; save("note", s); input.value = ""; slot(); };
   add.addEventListener("click", addTyped);
