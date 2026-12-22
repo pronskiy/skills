@@ -65,7 +65,7 @@
       "name": "video-review-page",
       "source": "./plugins/video-review-page",
       "version": "0.1.0",
-      "description": "Publish a review page for a video cut: hold-for-2×, AI / ok / love marks and push-to-talk dictated notes saved at the second, read back from the page's database.",
+      "description": "Publish a review page for a video cut: hold-for-2× and slide for speed, chapter buttons, AI / ok / love marks and typed or push-to-talk dictated notes saved at the second, read back from the page's database.",
       "category": "workflow",
       "tags": [
         "video",

@@ -1,4 +1,5 @@
 <title>VIDEO_TITLE review</title>
+<meta name="claude:search" content="A review page for a video cut, VIDEO_TITLE: play it, jump to a chapter, mark a second as AI, ok or love, and type or dictate notes that are saved with the time.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <style>
@@ -7,56 +8,85 @@
   --display:"Space Grotesk",Inter,system-ui,sans-serif; --body:Inter,system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#121316; --fg:#ececea; --muted:#9a9ea6; --line:#2b2d33; --card:#1b1d21; --ai:#ef6b5f; --ok:#9a9ea6; --love:#3fc27a; --accent:#6f95ff; color-scheme:dark } }
 :root[data-theme="dark"] { --bg:#121316; --fg:#ececea; --muted:#9a9ea6; --line:#2b2d33; --card:#1b1d21; --ai:#ef6b5f; --ok:#9a9ea6; --love:#3fc27a; --accent:#6f95ff; color-scheme:dark }
-body { background:var(--bg); color:var(--fg); font:16px/1.5 var(--body); padding-left:max(12px, env(safe-area-inset-left, 0px)); padding-right:max(12px, env(safe-area-inset-right, 0px)); padding-block:0 48px; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 var(--body); --pl:max(12px, env(safe-area-inset-left, 0px)); --pr:max(12px, env(safe-area-inset-right, 0px)); padding:env(safe-area-inset-top, 0px) var(--pr) calc(48px + env(safe-area-inset-bottom, 0px)) var(--pl); -webkit-text-size-adjust:100%; }
+*, *::before { box-sizing:border-box; }
 body::before { content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--bg); }
 main { max-width:960px; margin:0 auto; }
-.stick { position:sticky; top:env(safe-area-inset-top, 0px); z-index:5; background:var(--bg); padding-top:10px; padding-bottom:10px; border-bottom:1px solid var(--line); }
+.stick { position:sticky; top:env(safe-area-inset-top, 0px); z-index:5; background:var(--bg); margin:0 calc(-1 * var(--pr)) 0 calc(-1 * var(--pl)); padding:10px var(--pr) 12px var(--pl); border-bottom:1px solid var(--line); }
 h1 { font:500 20px/1.2 var(--display); margin:0 0 8px; }
-video { width:100%; max-width:100%; aspect-ratio:16/9; background:#000; display:block; border-radius:6px; -webkit-touch-callout:none; user-select:none; -webkit-user-select:none; touch-action:manipulation; }
-.vwrap { position:relative; }
-#fast { position:absolute; top:10px; right:10px; font:600 15px var(--mono); background:#16181d; color:#ffffff; padding:4px 10px; pointer-events:none; }
-.hint { font:12px var(--mono); color:var(--muted); margin-top:4px; }
-.row { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
-button { font:600 15px var(--mono); border:1.5px solid var(--fg); background:var(--card); color:var(--fg); padding:10px 0; flex:1 1 0; min-width:64px; cursor:pointer; box-shadow:3px 3px 0 var(--fg); }
-button:active { transform:translate(2px,2px); box-shadow:1px 1px 0 var(--fg); }
-button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+video { width:100%; max-width:100%; aspect-ratio:16/9; background:#000; display:block; border-radius:6px; -webkit-touch-callout:none; user-select:none; -webkit-user-select:none; touch-action:pan-y; }
+.vwrap { position:relative; user-select:none; -webkit-user-select:none; }
+#fast { position:absolute; top:27%; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:10px; font:600 17px var(--mono); background:rgba(22,24,29,.88); color:#ffffff; padding:5px 14px; border-radius:99px; pointer-events:none; white-space:nowrap; }
+#fast[hidden] { display:none; }
+#fast b { min-width:5ch; text-align:center; font-weight:600; }
+#fast i { font-style:normal; opacity:.45; }
+#fast i.lit { opacity:1; }
+.say { font:13px/1.4 var(--body); color:var(--muted); margin-top:6px; overflow-wrap:anywhere; }
+#live { color:var(--fg); }
+#live:empty, #live:not(:empty) + #hint { display:none; }
+.row { display:flex; gap:8px; margin-top:8px; align-items:flex-end; }
+button { font:600 15px/1.2 var(--body); border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--fg); padding:0 12px; min-height:46px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+button:active { background:var(--line); }
+button:focus-visible, textarea:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+.marks button { flex:1 1 0; min-width:0; font-size:16px; }
 #b-ai { color:var(--ai); } #b-love { color:var(--love); }
-#b-mic.on { background:var(--fg); color:var(--bg); }
-#b-mic { touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
-.typing { display:flex; gap:8px; margin-top:8px; }
-.typing input { flex:1; min-width:0; font:15px var(--body); padding:10px; border:1.5px solid var(--line); background:var(--card); color:var(--fg); }
-.typing button { flex:0 0 auto; padding:10px 14px; }
-#live { font:14px var(--body); color:var(--muted); min-height:1.4em; margin-top:6px; }
+#note { flex:1 1 0; min-width:0; display:block; height:46px; max-height:118px; margin:0; font:16px/1.4 var(--body); padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--fg); resize:none; -webkit-appearance:none; appearance:none; }
+#note::placeholder { color:var(--muted); opacity:1; }
+#b-mic, #b-add { flex:0 0 auto; min-width:84px; white-space:nowrap; }
+#b-mic { display:flex; align-items:center; justify-content:center; gap:7px; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+#b-mic svg { width:18px; height:18px; flex:none; }
+#b-mic.on { background:var(--ai); border-color:var(--ai); color:#ffffff; }
+#b-add { background:var(--accent); border-color:var(--accent); color:var(--bg); }
+[hidden] { display:none !important; }
 .meta { font:13px var(--mono); color:var(--muted); margin:14px 0 6px; }
 ol { list-style:none; padding:0; margin:0; display:grid; gap:8px; }
-li { display:grid; grid-template-columns:64px 1fr auto; gap:10px; align-items:start; background:var(--card); border:1px solid var(--line); padding:10px 12px; }
-li .t { font:600 14px var(--mono); color:var(--accent); background:none; border:0; box-shadow:none; padding:0; text-align:left; }
+li { display:grid; grid-template-columns:64px 1fr auto; gap:10px; align-items:start; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+li .t, li .x { min-height:0; border-radius:0; }
+li .t { font:600 14px var(--mono); color:var(--accent); background:none; border:0; padding:0; text-align:left; }
 li .k { font:600 12px var(--mono); }
 li .k.ai { color:var(--ai); } li .k.ok { color:var(--ok); } li .k.love { color:var(--love); } li .k.note { color:var(--fg); }
-li .x { font:13px var(--mono); color:var(--muted); background:none; border:0; box-shadow:none; padding:0 4px; min-width:0; }
+li .x { font:13px var(--mono); color:var(--muted); background:none; border:0; padding:0 4px; min-width:0; }
 li span { min-width:0; overflow-wrap:anywhere; }
-.empty { color:var(--muted); font-size:14px; }
+li.empty { display:block; color:var(--muted); font-size:14px; }
+.scenes { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+.scenes button { flex:0 1 auto; padding:0 12px; font:500 14px var(--body); min-height:44px; text-align:left; }
+/* a phone held upright: the chapters are one strip to swipe, so the notes stay in reach */
+@media (max-width:600px) {
+  h1 { font-size:16px; margin-bottom:6px; }
+  .scenes { flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; margin:12px calc(-1 * var(--pr)) 0 calc(-1 * var(--pl)); padding:0 var(--pr) 4px var(--pl); scrollbar-width:none; }
+  .scenes::-webkit-scrollbar { display:none; }
+  .scenes button { flex:0 0 auto; white-space:nowrap; }
+}
+/* a phone on its side: the film left, everything else right of it */
+@media (orientation:landscape) and (max-height:520px) {
+  main { max-width:none; }
+  .stick { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(230px,1fr); column-gap:14px; align-content:start; }
+  .stick > * { grid-column:2; min-width:0; }
+  .stick > .vwrap { grid-column:1; grid-row:1 / span 6; }
+  .stick > h1 { font-size:16px; margin:0 0 2px; }
+}
 </style>
 <main>
   <div class="stick">
-    <h1>VIDEO_TITLE, your review</h1>
+    <h1>VIDEO_TITLE</h1>
     <div class="vwrap">
-      <video id="v" controls playsinline preload="metadata" src="VIDEO_URL"></video>
-      <div id="fast" hidden>2×</div>
+      <video id="v" controls playsinline preload="metadata" poster="VIDEO_POSTER" src="VIDEO_URL"></video>
+      <div id="fast" hidden><i id="slower">◀</i><b id="rate">2×</b><i id="faster">▶</i></div>
     </div>
-    <div class="hint">hold on the picture to play at 2×</div>
-    <div class="row">
+    <div class="say" id="live" role="status"></div>
+    <div class="say" id="hint">hold for 2×, slide: ← slower, → faster</div>
+    <div class="row marks">
       <button id="b-ai" type="button">AI</button>
       <button id="b-ok" type="button">ok</button>
       <button id="b-love" type="button">love</button>
-      <button id="b-mic" type="button" hidden>hold to talk 🎙</button>
     </div>
-    <div class="typing">
-      <input id="note" type="text" placeholder="or type a note at this second" aria-label="Note">
+    <div class="row">
+      <textarea id="note" rows="1" enterkeyhint="send" placeholder="note at this second" aria-label="Note at this second"></textarea>
+      <button id="b-mic" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="mic-l">hold to talk</span></button>
       <button id="b-add" type="button">add</button>
     </div>
-    <div id="live"></div>
   </div>
+  <div class="scenes" id="scenes" hidden></div>
   <p class="meta" id="status">Loading notes…</p>
   <ol id="list"></ol>
 </main>
@@ -69,7 +99,12 @@ li span { min-width:0; overflow-wrap:anywhere; }
   const input = document.getElementById("note");
   const mic = document.getElementById("b-mic");
   let notes = [];
-  let db = null, col = null;
+  let db = null, col = null, d = null, listening = false;
+  const CHAPTERS = []; // [[0, "Intro"], [56.7, "1 The first chapter"], ...]: seconds and names; left empty, the strip stays hidden
+  const scenes = document.getElementById("scenes");
+  for (const [t, name] of CHAPTERS) { const b = document.createElement("button"); b.type = "button"; b.dataset.t = t; b.textContent = name; scenes.append(b); }
+  scenes.hidden = !CHAPTERS.length;
+  scenes.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { v.currentTime = parseFloat(b.dataset.t); v.play().catch(() => {}); } });
   const fmtT = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 
   function render() {
@@ -94,40 +129,77 @@ li span { min-width:0; overflow-wrap:anywhere; }
     if (!col) { live.textContent = "Notes can't be saved here (sign in to claude.ai)."; return; }
     try {
       await col.add({ t, kind, text: text || "", at: new Date().toISOString() });
-      live.textContent = kind + " saved at " + fmtT(t);
+      const said = live.textContent = kind + " saved at " + fmtT(t);
+      setTimeout(() => { if (live.textContent === said) live.textContent = ""; }, 3500);
     } catch (e) { live.textContent = "Not saved: " + (e && e.message || e); }
   }
 
   document.getElementById("b-ai").addEventListener("click", () => save("ai"));
   document.getElementById("b-ok").addEventListener("click", () => save("ok"));
   document.getElementById("b-love").addEventListener("click", () => save("love"));
-  const addTyped = () => { const s = input.value.trim(); if (!s) return; save("note", s); input.value = ""; };
-  document.getElementById("b-add").addEventListener("click", addTyped);
-  input.addEventListener("keydown", e => { if (e.key === "Enter") addTyped(); });
+  // one slot right of the field: add; where dictation works, hold to talk while the field is empty
+  const add = document.getElementById("b-add"), micL = document.getElementById("mic-l");
+  function slot() {
+    const talk = d && !input.value.trim();
+    mic.hidden = !talk; add.hidden = !!talk;
+    if (!listening) micL.textContent = "hold to talk";
+    input.style.height = "46px"; input.style.height = Math.min(118, Math.max(46, input.scrollHeight + 2)) + "px";
+  }
+  const addTyped = () => { const s = input.value.trim(); if (!s) return; save("note", s); input.value = ""; slot(); };
+  add.addEventListener("click", addTyped);
+  input.addEventListener("input", slot);
+  input.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); addTyped(); } });
   input.addEventListener("focus", () => v.pause());
 
-  // press and hold on the picture: 2× while held, back to 1× on release; a short tap still plays/pauses
-  let holdTimer = null, held = false;
-  const fast = document.getElementById("fast");
-  const endHold = () => {
-    clearTimeout(holdTimer); holdTimer = null;
-    if (held) { v.playbackRate = 1; fast.hidden = true; }
-  };
+  // press and hold on the picture: 2× while held. Slide without letting go: right speeds up (to 4×), left slows down
+  // (to 0.25×). Letting go returns to 1×; a short tap still plays and pauses.
+  const HOLD_RATE = 2, MIN_RATE = 0.25, MAX_RATE = 4, BAR = 56;
+  const fast = document.getElementById("fast"), rateEl = document.getElementById("rate");
+  const slower = document.getElementById("slower"), faster = document.getElementById("faster");
+  let holdTimer = null, held = false, holding = false, pid = null, downX = 0, downY = 0, lastX = 0, x0 = 0;
+  function setRate(r) {
+    if (v.playbackRate !== r) v.playbackRate = r;
+    rateEl.textContent = r + "×";
+    slower.classList.toggle("lit", r < HOLD_RATE); faster.classList.toggle("lit", r > HOLD_RATE);
+  }
+  function rateAt(x) {
+    const step = Math.max(56, Math.min(110, v.clientWidth * 0.16)); // pixels per 1×
+    const dx = x - x0, d = Math.sign(dx) * Math.max(0, Math.abs(dx) - 8);
+    return Math.min(MAX_RATE, Math.max(MIN_RATE, Math.round((HOLD_RATE + d / step) * 4) / 4));
+  }
+  function endHold() {
+    clearTimeout(holdTimer); holdTimer = null; pid = null;
+    if (holding) { holding = false; v.playbackRate = 1; fast.hidden = true; }
+  }
   v.addEventListener("pointerdown", e => {
-    if (e.button !== undefined && e.button !== 0) return;
-    held = false;
-    holdTimer = setTimeout(() => { held = true; v.playbackRate = 2; fast.hidden = false; if (v.paused) v.play().catch(() => {}); }, 250);
+    if (!e.isPrimary || (e.button !== undefined && e.button > 0)) return;
+    endHold(); held = false;
+    if (v.getBoundingClientRect().bottom - e.clientY < BAR) return; // the player's own bar: scrubbing stays scrubbing
+    pid = e.pointerId; downX = lastX = e.clientX; downY = e.clientY;
+    holdTimer = setTimeout(() => {
+      held = holding = true; x0 = lastX; setRate(HOLD_RATE); fast.hidden = false;
+      if (v.paused) v.play().catch(() => {});
+    }, 250);
   });
-  ["pointerup", "pointercancel", "pointerleave"].forEach(ev => v.addEventListener(ev, endHold));
+  window.addEventListener("pointermove", e => {
+    if (e.pointerId !== pid) return;
+    lastX = e.clientX;
+    if (holding) setRate(rateAt(e.clientX));
+    else if (Math.hypot(e.clientX - downX, e.clientY - downY) > 12) endHold(); // a scroll or a swipe, not a hold
+  });
+  ["pointerup", "pointercancel"].forEach(ev => window.addEventListener(ev, e => { if (e.pointerId === pid) endHold(); }));
+  window.addEventListener("blur", endHold);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) endHold(); });
+  v.addEventListener("touchmove", e => { if (holding && e.cancelable) e.preventDefault(); }, { passive: false }); // the page doesn't scroll under a held finger
   v.addEventListener("click", e => { if (held) { e.preventDefault(); e.stopPropagation(); held = false; if (v.paused) v.play().catch(() => {}); } }, true);
   v.addEventListener("contextmenu", e => e.preventDefault());
 
   // dictation, push to talk: hold the button to record, let go to save the note at the paused second.
   // A short tap works too: it keeps listening until the next tap (and is the fallback where a press
   // doesn't count as a gesture for the microphone).
-  let d = null, heard = "", listening = false, noteT = 0, downAt = 0, pressStarted = false, needTap = false;
+  let heard = "", noteT = 0, downAt = 0, pressStarted = false, needTap = false;
   const HOLD_MS = 350;
-  function setMic(on, held) { listening = on; mic.classList.toggle("on", on); mic.textContent = on ? (held ? "release to save" : "tap to save") : "hold to talk 🎙"; }
+  function setMic(on, held) { listening = on; mic.classList.toggle("on", on); micL.textContent = on ? (held ? "release to save" : "tap to save") : "hold to talk"; }
   function begin() {
     v.pause(); noteT = v.currentTime; heard = ""; live.textContent = "Listening…";
     setMic(true, true);
@@ -135,7 +207,7 @@ li span { min-width:0; overflow-wrap:anywhere; }
       setMic(false);
       if (e && e.code === "no_gesture") { needTap = true; live.textContent = "Tap the button to start talking."; return; }
       live.textContent = e && e.code === "not_granted" ? "Microphone not allowed; type the note instead." : "Couldn't start dictation; type the note instead.";
-      if (e && e.code === "not_granted") mic.hidden = true;
+      if (e && e.code === "not_granted") { d = null; slot(); }
     });
   }
   function finish() {
@@ -159,13 +231,13 @@ li span { min-width:0; overflow-wrap:anywhere; }
     pressStarted = false;
     if (!listening) return;
     if (Date.now() - downAt >= HOLD_MS) finish();
-    else mic.textContent = "tap to save";
+    else micL.textContent = "tap to save";
   };
   mic.addEventListener("pointerup", release);
   mic.addEventListener("pointercancel", release);
   mic.addEventListener("click", () => {
     if (!d || !needTap) return;
-    if (!listening) { needTap = false; begin(); mic.textContent = "tap to save"; needTap = true; }
+    if (!listening) { needTap = false; begin(); micL.textContent = "tap to save"; needTap = true; }
     else finish();
   });
   mic.addEventListener("contextmenu", e => e.preventDefault());
@@ -179,7 +251,7 @@ li span { min-width:0; overflow-wrap:anywhere; }
       col.orderBy("t", "asc").onSnapshot(snap => {
         clearTimeout(timer);
         notes = snap.docs.map(s => Object.assign({ id: s.id }, s.data()));
-        status.textContent = notes.length + (notes.length === 1 ? " note" : " notes") + ", by time · tap a time to jump there";
+        status.textContent = notes.length ? notes.length + (notes.length === 1 ? " note" : " notes") + " · tap a time to jump there" : "Your notes";
         render();
       }, e => { clearTimeout(timer); status.textContent = "Couldn't load notes: " + (e && e.message || e); });
     } catch (e) { clearTimeout(timer); status.textContent = "Couldn't load notes."; }
@@ -188,12 +260,13 @@ li span { min-width:0; overflow-wrap:anywhere; }
     try {
       d = await claude.use("dictation");
       if (!d) return;
-      mic.hidden = false;
+      slot();
       d.onPartial(({ text }) => { live.textContent = heard + " " + text; });
       d.onFinal(({ text }) => { heard += " " + text; live.textContent = heard; });
       d.onState(({ state }) => { if (state === "idle" && listening) setMic(false); });
     } catch (e) {}
   })();
   render();
+  slot();
 })();
 </script>

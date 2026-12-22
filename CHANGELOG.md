@@ -2,6 +2,20 @@
 
 All notable changes to the **pronskiy-skills** marketplace and its plugins.
 
+## video-review-page 0.2.0 — 2026-12-22
+
+### Added
+- Slide while holding the picture to change the speed: right for up to 4×, left for down to 0.25×, in quarter steps.
+- Chapter buttons under the player, from the `CHAPTERS` list in the template; one swipeable strip on a phone.
+- A poster image (`VIDEO_POSTER`), a note field that grows with the text, and a layout for a phone on its side.
+- SKILL.md: publishing through the `claude-artifacts` MCP server, and what to check after a layout change.
+
+### Changed
+- New look: flat buttons, one row for the marks and one for the note. The talk button shows only where dictation works, so it is hidden in the Claude phone apps and Safari.
+
+### Fixed
+- In the Claude phone app the sticky player no longer covers the chapters and the first notes.
+
 ## video-review-page 0.1.0 — 2026-12-15
 
 ### Added
